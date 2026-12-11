@@ -1,0 +1,28 @@
+# added by auto-repo-new-apps.sh
+__pycache__/
+*.pyc
+*.pid
+*.log
+.venv/
+venv/
+node_modules/
+.env
+.env.*
+*.pem
+*.key
+id_rsa*
+*credential*.json
+*secret*.json
+token*.txt
+*api*key*.txt
+!.env.example
+
+# runtime state and data (transcripts, generated audio, device ids)
+audio/
+data/
+settings.json
+*.mp3
+*.wav
+
+# models are multi-GB downloads, not source
+models/

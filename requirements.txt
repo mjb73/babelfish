@@ -1,0 +1,5 @@
+faster-whisper==1.2.1
+edge-tts>=7.0
+# av 19 dropped the metadata_errors kwarg faster-whisper 1.2 passes to av.open;
+# 18.0.0 is the last one that works with it.
+av==18.0.0

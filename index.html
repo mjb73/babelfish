@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Babelfish</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d1015'/%3E%3Cpath d='M8 13h16M8 19h10' stroke='%235eead4' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+<div class="app" id="app">
+  <header>
+    <div class="brand">
+      <span class="mark"><svg viewBox="0 0 24 24"><path d="M5 9h14M5 15h9"/></svg></span>
+      <b>Babelfish</b><span>speech translator</span>
+    </div>
+    <div class="hdr-right">
+      <div class="gpu">
+        <span id="voiceMeta">315 voices</span>
+        <div class="bar"><i id="voiceBar"></i></div>
+      </div>
+      <div class="pill" id="pill"><span class="dot" id="pillDot"></span><span id="pillText">Idle</span></div>
+      <button class="railtoggle" id="railToggle" title="Fold the controls away for more text room"
+              aria-expanded="true" aria-controls="leftRail">‹</button>
+    </div>
+  </header>
+
+  <div class="left" id="leftRail">
+
+    <!-- LANGUAGES -------------------------------------------------------- -->
+    <section class="panel" id="langPanel">
+      <div class="ph toggleable">
+        <button type="button" class="ctoggle" id="langToggle" aria-expanded="true" aria-controls="langBody">
+          <span>Languages</span>
+          <span class="rt"><span class="right" id="langMeta">99 langs</span><span class="chev" aria-hidden="true"></span></span>
+        </button>
+      </div>
+      <div class="concertina-body" id="langBody"><div class="concertina-inner">
+        <div class="body">
+          <div class="fieldrow">
+            <div class="field">
+              <label for="sourceSel">From</label>
+              <select id="sourceSel" autocomplete="off"><option value="auto">Auto-detect</option></select>
+            </div>
+            <div class="field">
+              <label for="targetSel">To</label>
+              <select id="targetSel" autocomplete="off"></select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="voiceSel">Voice</label>
+            <select id="voiceSel" autocomplete="off"></select>
+          </div>
+          <label class="toggle" for="ttsToggle">
+            <input type="checkbox" id="ttsToggle" autocomplete="off" checked>
+            <span class="track"><i></i></span>
+            <span class="vtext"><b>Audio out</b><em id="ttsText">spoken translation</em></span>
+          </label>
+        </div>
+      </div></div>
+    </section>
+
+    <!-- AUDIO IN --------------------------------------------------------- -->
+    <section class="panel" id="inPanel">
+      <div class="ph toggleable">
+        <button type="button" class="ctoggle" id="inToggle" aria-expanded="true" aria-controls="inBody">
+          <span>Audio in</span>
+          <span class="rt"><span class="right" id="inMeta">no input</span><span class="chev" aria-hidden="true"></span></span>
+        </button>
+      </div>
+      <div class="concertina-body" id="inBody"><div class="concertina-inner">
+        <div class="body">
+          <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Choose an audio file">
+            <div class="dz-icon">⇪</div>
+            <div class="dz-title" id="dzTitle">Drop audio or pick a file</div>
+            <div class="dz-sub" id="dzSub">wav · mp3 · m4a · flac · webm</div>
+            <input type="file" id="fileInput" accept="audio/*" hidden>
+          </div>
+          <div class="btnrow">
+            <button class="btn rec" id="recBtn">● Record</button>
+            <button class="btn live" id="liveBtn">◉ Live</button>
+            <button class="btn" id="stopBtn">Stop</button>
+          </div>
+          <p class="hint" id="liveHint" hidden></p>
+        </div>
+      </div></div>
+    </section>
+
+    <!-- DEVICES ----------------------------------------------------------- -->
+    <section class="panel collapsed" id="devPanel">
+      <div class="ph toggleable">
+        <button type="button" class="ctoggle" id="devToggle" aria-expanded="false" aria-controls="devBody">
+          <span>Devices</span>
+          <span class="rt"><span class="right" id="devMeta">system default</span><span class="chev" aria-hidden="true"></span></span>
+        </button>
+      </div>
+      <div class="concertina-body" id="devBody"><div class="concertina-inner">
+        <div class="body">
+          <div class="field">
+            <label for="micSel">Microphone</label>
+            <select id="micSel" autocomplete="off"></select>
+          </div>
+          <div class="field">
+            <label for="spkSel">Speaker</label>
+            <select id="spkSel" autocomplete="off"></select>
+          </div>
+          <div class="btnrow">
+            <button class="btn" id="devGrant">Enable access</button>
+            <button class="btn" id="devTest">Test mic</button>
+          </div>
+          <div class="hint" id="devHint">—</div>
+        </div>
+      </div></div>
+    </section>
+
+    <!-- RUN -------------------------------------------------------------- -->
+    <section class="panel" id="runPanel">
+      <div class="ph toggleable">
+        <button type="button" class="ctoggle" id="runToggle" aria-expanded="true" aria-controls="runBody">
+          <span>Translate</span>
+          <span class="rt"><span class="right" id="runSummary">ready</span><span class="chev" aria-hidden="true"></span></span>
+        </button>
+      </div>
+      <div class="concertina-body" id="runBody"><div class="concertina-inner">
+        <div class="run">
+          <button id="runBtn">Translate</button>
+          <div class="prog"><i id="gaugeFill" style="width:0%"></i></div>
+          <div class="status">
+            <span class="dot" id="runDot"></span>
+            <div id="stageLabel">ready</div>
+            <span id="gaugeValue">0%</span>
+          </div>
+        </div>
+      </div></div>
+    </section>
+
+    <!-- HISTORY ---------------------------------------------------------- -->
+    <section class="panel collapsed" id="histPanel">
+      <div class="ph toggleable">
+        <button type="button" class="ctoggle" id="histToggle" aria-expanded="false" aria-controls="histBody">
+          <span>History</span>
+          <span class="rt"><span class="right" id="histCount"></span><span class="chev" aria-hidden="true"></span></span>
+        </button>
+      </div>
+      <div class="concertina-body" id="histBody"><div class="concertina-inner">
+        <div class="hlist" id="historyList"></div>
+      </div></div>
+    </section>
+
+    <!-- SETUP ------------------------------------------------------------ -->
+    <section class="panel collapsed" id="setupPanel">
+      <div class="ph toggleable">
+        <button type="button" class="ctoggle" id="setupToggle" aria-expanded="false" aria-controls="setupBody">
+          <span>Setup</span>
+          <span class="rt"><span class="right" id="setupMeta"></span><span class="chev" aria-hidden="true"></span></span>
+        </button>
+      </div>
+      <div class="concertina-body" id="setupBody"><div class="concertina-inner">
+        <div class="body">
+          <div class="field">
+            <label for="modelSel">Translator model</label>
+            <select id="modelSel" autocomplete="off"></select>
+          </div>
+          <div class="field">
+            <label for="asrInfo">Speech model</label>
+            <div class="hint" id="asrInfo">—</div>
+          </div>
+          <button class="btn" id="unloadBtn">Free GPU</button>
+          <div class="hint" id="engineHint">—</div>
+        </div>
+      </div></div>
+    </section>
+  </div>
+
+  <!-- The folded rail: unfold, status, run. -->
+  <aside class="railbar" id="railbar" aria-label="Folded controls">
+    <button class="railtoggle" id="railToggle2" title="Show the controls" aria-expanded="false">›</button>
+    <span class="railword">Babelfish</span>
+    <span class="railfoot">
+      <span class="raildot" id="railDot" title="Ready"></span>
+      <button class="railbtn run" id="railRun" title="Translate">▶</button>
+    </span>
+  </aside>
+
+  <!-- MAIN -------------------------------------------------------------- -->
+  <div class="mode">
+    <div class="io">
+      <section class="panel pane">
+        <div class="ph"><span>Transcript</span><span class="lang" id="srcBadge">—</span></div>
+        <textarea id="srcText" class="text-pane" placeholder="" spellcheck="false"></textarea>
+        <div class="live-tail" id="srcTail" hidden></div>
+        <div class="ghost" id="srcGhost"><b>No transcript yet</b><span>drop an audio file or record above — the recognised speech lands here, and stays editable</span></div>
+        <div class="panefoot">
+          <span class="meta" id="srcMeta">0 chars</span>
+          <button class="btn small" id="copySrcBtn">Copy</button>
+        </div>
+      </section>
+
+      <section class="panel pane">
+        <div class="ph"><span>Translation</span><span class="lang" id="dstBadge">—</span></div>
+        <textarea id="dstText" class="text-pane" placeholder="" spellcheck="false"></textarea>
+        <div class="ghost" id="dstGhost"><b>No translation yet</b><span>the translation appears here; edit either pane and press Retranslate or Ctrl+Enter</span></div>
+        <div class="panefoot">
+          <span class="meta" id="dstMeta">0 chars</span>
+          <div style="display:flex;gap:6px">
+            <button class="btn small" id="retransBtn">Retranslate</button>
+            <button class="btn small" id="speakBtn">Speak</button>
+            <button class="btn small" id="copyDstBtn">Copy</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="panel player" id="playerPanel" hidden>
+      <button class="pbtn" id="playBtn" aria-label="Play or pause">▶</button>
+      <span class="ptime" id="pcur">0:00</span>
+      <div class="ptrack" id="ptrack" role="slider" tabindex="0" aria-label="Seek"
+           aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="pfill"></i></div>
+      <span class="ptime" id="pdur">0:00</span>
+      <span class="pname" id="pname"></span>
+      <a class="btn small" id="downloadBtn" download>Save</a>
+      <audio id="player" preload="metadata"></audio>
+    </section>
+  </div>
+</div>
+
+<div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+<script src="/shared/app.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
