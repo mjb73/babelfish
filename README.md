@@ -31,12 +31,14 @@ accent, one control rail and two editable output panes.
     python3 -m venv venv
     ./venv/bin/pip install -r requirements.txt
 
-Needs ffmpeg on `PATH`, a running [Ollama](https://ollama.com) for translation, and
-`applib` — the small server/jobs/store library this app is built on — importable from the
-interpreter (`pip install -e /path/to/app-lib`). ASR models are downloaded on first use into
-`models/`; nothing else needs configuring.
+Needs ffmpeg on `PATH` and a running [Ollama](https://ollama.com) for translation. ASR
+models are downloaded on first use into `models/`; nothing else needs configuring.
 
     ./start.sh
+
+`applib` — the small server/jobs/store library this app is built on — is vendored under
+`vendor/applib` (MIT), so no separate install is required; an existing `pip install applib`
+takes precedence over the bundled copy.
 
 ## Progress
 
@@ -100,6 +102,7 @@ with nothing to manage.
     models/large-v3-turbo/   file transcription (GPU, on demand)
     models/small/            live transcription (CPU int8, always resident)
     models/translategemma/   TranslateGemma GGUF + Modelfile (local translation)
+    vendor/applib/           bundled applib (stdlib helpers for server/jobs/store)
 
 ## Notes
 
