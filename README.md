@@ -4,6 +4,8 @@ Speak or drop audio in one language; get the transcript, a translation, and the
 translation spoken back. Styled after Qwen4 Strata Studio: dark slate ground, teal
 accent, one control rail and two editable output panes.
 
+**Repo:** [github.com/mjb73/babelfish](https://github.com/mjb73/babelfish) (public)
+
     audio ──faster-whisper large-v3-turbo──> transcript ──Ollama──> translation ──edge-tts──> mp3
     mic   ──faster-whisper small, rolling──────^        (live mode streams the same path)
 
@@ -121,3 +123,12 @@ with nothing to manage.
   silence* (-120 dBFS) while PipeWire handed the same node -21 dBFS — the whole pipeline looked
   dead while it was faithfully sending zeros. File recording still uses the default processing.
 - Port 7914, bound to 0.0.0.0 for the tailnet card.
+
+## Backup
+
+**Last backup:** 2026-12-14 07:14 (hourly) · 2026-12-13 20:25 (48 h) · 2026-12-07 16:44 (weekly) · 2026-12-11 12:39 (GitHub)
+
+- Mirrored off-machine hourly to `mjb_server@oldmacmini:/home/mjb_server/backups/python-project-backups/babelfish/` — venvs, `.git`, `__pycache__` and logs excluded; full copies land in `python-project-backup-48H/` and `python-project-backup-weekly/` beside it
+- Second copy pulled hourly by oldmacmini's own Backup Sync to `/mnt/storage/python project backups/babelfish/`, with its own 48 h and weekly full copies
+- Source tree `~/personal-files/python-projects/babelfish`
+- Code is in the GitHub repo `mjb73/babelfish`, last pushed 2026-12-11 12:39 by the weekly git-push job
