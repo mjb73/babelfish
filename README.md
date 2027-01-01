@@ -126,7 +126,7 @@ with nothing to manage.
 
 ## Backup
 
-**Last backup:** 2027-01-01 08:26 (hourly) · 2026-12-30 10:43 (48 h) · 2026-12-29 08:51 (weekly) · 2026-12-31 08:43 (GitHub)
+**Last backup:** 2027-01-01 20:04 (hourly) · 2027-01-01 11:32 (48 h) · 2026-12-29 08:51 (weekly) · 2027-01-01 08:30 (GitHub)
 
 - Mirrored off-machine hourly to `mjb_server@oldmacmini:/home/mjb_server/backups/python-project-backups/babelfish/` — venvs, `.git`, `__pycache__` and logs excluded; full copies land in `python-project-backup-48H/` and `python-project-backup-weekly/` beside it
 - Second copy pulled hourly by oldmacmini's own Backup Sync to `/mnt/storage/python project backups/babelfish/`, with its own 48 h and weekly full copies
